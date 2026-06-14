@@ -1,0 +1,64 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  jobs         Job[]
+  profile      Profile?
+}
+
+model Job {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  company     String
+  location    String   @default("")
+  salary      String   @default("")
+  sourceUrl   String   @default("")
+  notes       String   @default("")
+  description String   @default("")
+  stage       Stage    @default(WISHLIST)
+  addedAt     DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  kit         Kit?
+
+  @@index([userId])
+}
+
+model Kit {
+  id                 String   @id @default(cuid())
+  jobId              String   @unique
+  job                Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  coverLetter        String
+  resumeBullets      String
+  interviewQuestions String
+  companyBrief       String
+  generatedAt        DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model Profile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String
+  updatedAt DateTime @updatedAt
+}
+
+enum Stage {
+  WISHLIST
+  APPLIED
+  INTERVIEWING
+  OFFER
+  REJECTED
+}

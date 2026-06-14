@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  /* Canvas & surfaces */
+  --color-canvas:    #010102;
+  --color-surface-1: #0d0e11;
+  --color-surface-2: #13151a;
+  --color-surface-3: #1a1d24;
+  --color-surface-4: #21242d;
+
+  /* Borders */
+  --color-border: #23252a;
+
+  /* Accent (lavender-blue) */
+  --color-accent:       #5e6ad2;
+  --color-accent-hover: #828fff;
+  --color-accent-focus: #5e69d1;
+
+  /* Typography */
+  --color-text-primary:   #f0f0f2;
+  --color-text-secondary: #8b8fa8;
+  --color-text-tertiary:  #555870;
+
+  /* Semantic */
+  --color-error:   #e5534b;
+  --color-success: #3fb950;
+
+  /* Border radius */
+  --radius-card:   12px;
+  --radius-button: 8px;
+  --radius-input:  8px;
+
+  /* Font — maps the CSS variable injected by next/font into Tailwind's sans stack */
+  --font-sans: var(--font-inter), 'SF Pro Display', -apple-system, system-ui, sans-serif;
+}
+
+:root {
+  /* Canvas & surfaces */
+  --color-canvas:    #010102;
+  --color-surface-1: #0d0e11;
+  --color-surface-2: #13151a;
+  --color-surface-3: #1a1d24;
+  --color-surface-4: #21242d;
+
+  /* Borders */
+  --color-border: #23252a;
+
+  /* Accent */
+  --color-accent:       #5e6ad2;
+  --color-accent-hover: #828fff;
+  --color-accent-focus: #5e69d1;
+
+  /* Typography */
+  --color-text-primary:   #f0f0f2;
+  --color-text-secondary: #8b8fa8;
+  --color-text-tertiary:  #555870;
+
+  /* Semantic */
+  --color-error:   #e5534b;
+  --color-success: #3fb950;
+
+  /* Border radius */
+  --radius-card:   12px;
+  --radius-button: 8px;
+  --radius-input:  8px;
+
+  /* Font */
+  --font-sans: 'Inter', 'SF Pro Display', -apple-system, system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: #010102;
+  color: #f0f0f2;
+  font-family: var(--font-sans);
+}
